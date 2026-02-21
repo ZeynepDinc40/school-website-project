@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <title>İSÜ Bilişim Güvenliği</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+  <style>
+   
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+body,h1,h2,h3,h4,h5,h6 {
+  font-family:"Lato", sans-serif;
+}
+.w3-bar,h1,button {
+  font-family:"Montserrat", sans-serif;
+}
+
+/* Navbar rengi */
+.nav-blue {
+  background:#1976d2 !important;
+}
+
+/* HERO ALANI – TAM EKRAN */
+.hero{
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSakzgM3ulvGte6E43pT4zs0dXriYMSY6wZbw&s");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.55);
+}
+
+.hero-content{
+  position: relative;
+  z-index: 2;
+  padding: 64px 16px;
+  max-width: 1100px;
+}
+
+/* BAŞLIK */
+.hero-title{
+  font-size: 64px;
+  letter-spacing: 1px;
+  margin: 0 0 16px 0;
+}
+
+@media (max-width: 600px){
+  .hero-title{ font-size: 40px; }
+}
+
+/* KAYDIRMA YAZISI ANİMASYON */
+.scroll-hint{
+  display: inline-block;
+  animation: bounceGlow 1.4s infinite;
+}
+
+@keyframes bounceGlow{
+  0%,100%{
+    transform: translateY(0);
+    opacity: .8;
+    text-shadow: 0 0 0 rgba(255,255,255,0);
+  }
+  50%{
+    transform: translateY(-10px);
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(255,255,255,0.5);
+  }
+}
+
+/* OK ANİMASYONU */
+.down-arrow{
+  margin-top: 12px;
+  font-size: 48px;
+  animation: arrowBounce 1.2s infinite;
+}
+
+@keyframes arrowBounce{
+  0%,100%{
+    transform: translateY(0);
+    opacity: .7;
+  }
+  50%{
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+
+/* BUTON */
+.hero-btn{
+  padding: 12px 32px !important;
+  border-radius: 6px;
+}
+/* SOLDAN GELME + YAZI ALANI */
+.hero-title{
+  font-size: 64px;
+  letter-spacing: 1px;
+  margin: 0 0 16px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid white;
+  width: 0;
+  animation:
+    slideIn 0.8s ease-out forwards,
+    typing 2.5s steps(30, end) forwards,
+    blink 0.8s infinite;
+  animation-delay: 0s, 0.8s, 3.3s;
+}
+
+/* Soldan gelsin */
+@keyframes slideIn{
+  from{
+    transform: translateX(-60px);
+    opacity: 0;
+  }
+  to{
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Harf harf yazma */
+@keyframes typing{
+  from{ width: 0; }
+  to{ width: 100%; }
+}
+
+/* İmleç yanıp sönme */
+@keyframes blink{
+  0%,50%,100%{ border-color: white; }
+  25%,75%{ border-color: transparent; }
+}
+/* BEYAZ ALAN TAM EKRAN */
+.full-section{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;     /* dikey ortala */
+  background: white;
+}
+<style>
+/* --- PROJELER TASARIMI (görseldeki gibi) --- */
+.projects-wrap{
+  background:#f3f3f3;
+  min-height: calc(100vh - 64px);  /* navbar yüksekliği kadar */
+  padding: 64px 16px;              /* navbar boşluğu */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;         /* DİKEY ORTALA */
+}
+
+
+.projects-title{
+  text-align:center;
+  font-family:"Montserrat", sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.projects-sub{
+  text-align:center;
+  margin-top:0;
+  opacity:.9;
+}
+
+.red-underline{
+  width:70px;
+  height:6px;
+  background:#e53935;
+  margin:14px auto 30px;
+  border-radius:6px;
+}
+
+.project-grid{
+  max-width: 1100px;
+  margin: 0 auto;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+}
+
+@media (max-width: 800px){
+  .project-grid{ grid-template-columns: 1fr; }
+}
+
+.project-card{
+  background:#fff;
+  border-radius:8px;
+  box-shadow:0 6px 16px rgba(0,0,0,.10);
+  padding: 16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+  transition: .15s transform ease, .15s box-shadow ease;
+}
+.project-card:hover{
+  transform: translateY(-2px);
+  box-shadow:0 10px 22px rgba(0,0,0,.14);
+}
+.project-left{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+}
+.project-ico{
+  width:36px;
+  height:36px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+.ico-purple{ background:#ede7f6; color:#6a1b9a; }
+.ico-blue{ background:#e3f2fd; color:#1565c0; }
+.ico-green{ background:#e8f5e9; color:#2e7d32; }
+.ico-orange{ background:#fff3e0; color:#ef6c00; }
+.ico-red{ background:#ffebee; color:#c62828; }
+.ico-teal{ background:#e0f2f1; color:#00695c; }
+.ico-gray{ background:#f5f5f5; color:#424242; }
+
+.project-name{
+  font-size:18px;
+}
+.chev{
+  font-size:20px;
+  opacity:.45;
+}
+
+/* --- MODAL içleri --- */
+.app-box{
+  padding: 10px 6px;
+}
+.app-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.app-row input, .app-row textarea{
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+.app-row button{
+  padding:10px 14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn-primary{ background:#1976d2; color:#fff; }
+.btn-dark{ background:#263238; color:#fff; }
+.out{
+  margin-top:12px;
+  padding:12px;
+  background:#fafafa;
+  border:1px solid #eee;
+  border-radius:8px;
+}
+/* ===== İLETİŞİM BLOĞU (görseldeki gibi) ===== */
+.contact-wrap{
+  background:#000;
+  color:#fff;
+  padding:90px 16px 40px;   /* navbar boşluğu */
+}
+
+.contact-grid{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  align-items:start;
+}
+
+@media (max-width: 900px){
+  .contact-grid{ grid-template-columns: 1fr; }
+}
+
+.contact-title{
+  font-size:34px;
+  margin:0 0 18px 0;
+  font-family:"Montserrat", sans-serif;
+}
+
+.contact-item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin:14px 0;
+  opacity:.95;
+}
+
+.contact-item i{
+  width:26px;
+  text-align:center;
+  opacity:.9;
+}
+
+.quick-links a{
+  display:block;
+  color:#ddd;
+  text-decoration:none;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.quick-links a:hover{ color:#fff; }
+
+.form input, .form textarea{
+  width:100%;
+  padding:12px 12px;
+  margin:10px 0;
+  border:none;
+  border-radius:4px;
+  outline:none;
+}
+
+.form button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:none;
+  border-radius:4px;
+  background:#1976d2;
+  color:#fff;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.map-btn{
+  max-width:1100px;
+  margin:18px auto 12px;
+}
+
+.map-btn button{
+  width:100%;
+  padding:14px;
+  border:1px solid rgba(255,255,255,.35);
+  background:transparent;
+  color:#fff;
+  border-radius:4px;
+  cursor:pointer;
+  text-align:left;
+}
+
+.map-area{
+  max-width:1100px;
+  margin:0 auto;
+  display:none;            /* ilk başta kapalı */
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:6px;
+  overflow:hidden;
+}
+
+.map-area iframe{
+  width:100%;
+  height:260px;
+  border:0;
+  display:block;
+}
+
+.social-row{
+  text-align:center;
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.15);
+}
+
+.social-row i{
+  margin:0 10px;
+  font-size:26px;
+  opacity:.9;
+}
+
+.social-row i:hover{ opacity:1; }
+
+.contact-footer{
+  text-align:center;
+  margin-top:14px;
+  opacity:.6;
+  font-size:12px;
+}
+.contact-wrap{
+  background:#000;
+  color:#fff;
+  min-height:100vh;          /* TAM EKRAN */
+  padding:90px 16px 40px;    /* navbar boşluğu */
+}
+/* ===== GALERİ (gri + hover renk + tıkla büyüt) ===== */
+.gallery-wrap{
+  min-height: 100vh;
+  background:#1976d2;
+  display:flex;
+  flex-direction:column;
+  padding-top:80px;   /* navbar */
+  padding-bottom:0;   /* ALTI SIFIRLA */
+}
+
+
+.gallery-title{
+  text-align:center;
+  letter-spacing:2px;
+  margin: 0 0 8px 0;
+  font-family:"Montserrat", sans-serif;
+}
+
+.gallery-sub{
+  text-align:center;
+  opacity:.9;
+  margin: 0 0 26px 0;
+}
+
+.gallery-grid{
+  width:100%;
+  flex:1;                     /* ekranın kalanını doldursun */
+  display:grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0;                     /*  ARALIK YOK */
+}
+
+
+
+@media (max-width: 1100px){
+  .gallery-grid{ grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 650px){
+  .gallery-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+.g-item{
+  overflow:hidden;
+  border-radius: 8px;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.22);
+}
+
+.g-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+
+  filter: grayscale(100%);
+  transform: scale(1);
+  transition: .25s ease;
+}
+
+
+.g-item:hover img{
+  filter: grayscale(0%);
+  transform: scale(1.06);
+}
+
+/* Modal resim */
+#imgModal .modal-img{
+  width:100%;
+  max-height: 82vh;
+  object-fit: contain;
+}
+/* GALERİ TAM EKRAN */
+.gallery-wrap{
+  min-height: 100vh;        /* TAM EKRAN */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* dikey ortalama */
+}
+/* GALERİ: köşeler düz olsun */
+#gallery img{
+  border-radius: 0 !important;
+}
+#gallery *{
+  border-radius: 0 !important;
+}
+/* === AKORDİYON GALERİ === */
+.gallery-grid{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+}
+
+/* Her foto */
+.g-item{
+  flex: 1;                      /* normalde eşit */
+  overflow: hidden;
+  transition: flex 0.5s ease;   /* akordiyon animasyonu */
+}
+
+/* Foto */
+.g-item img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter 0.4s ease;
+}
+
+/* Hover olan büyür */
+.g-item:hover{
+  flex: 4;                      /*  büyüyen kısım */
+}
+
+/* Hover olan renkli olur */
+.g-item:hover img{
+  filter: grayscale(0%);
+}
+/* PROJELER ÜSTTEN BAŞLASIN */
+.projects-wrap{
+  justify-content: flex-start !important; /* ortalamayı kapat */
+  padding-top: 40px !important;           /* biraz yukarı al */
+}
+.projects-title{
+  margin-top: 0 !important;
+}
+
+</style>
+
+  </style>
+  
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="w3-top">
+  <div class="w3-bar nav-blue w3-card w3-left-align w3-large">
+    <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-padding-large w3-hover-white w3-large nav-blue"
+       href="javascript:void(0);" onclick="myFunction()" title="Menü">
+      <i class="fa fa-bars"></i>
+    </a>
+
+    <a href="#home" class="w3-bar-item w3-button w3-padding-large w3-white">Ana Sayfa</a>
+    <a href="#about" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Hakkımızda</a>
+    <a href="#projects" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Projeler</a>
+    <a href="#gallery" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Galeri</a>
+    <a href="#contact" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">İletişim</a>
+
+    <!-- İstersen sağa puan -->
+    <span class="w3-bar-item w3-right w3-hide-small w3-padding-large" style="color:white; opacity:.9;">10 PUAN</span>
+  </div>
+
+  <!-- Navbar on small screens -->
+  <div id="navDemo" class="w3-bar-block w3-white w3-hide w3-hide-large w3-hide-medium w3-large">
+    <a href="#about" class="w3-bar-item w3-button w3-padding-large">Hakkımızda</a>
+    <a href="#projects" class="w3-bar-item w3-button w3-padding-large">Projeler</a>
+    <a href="#gallery" class="w3-bar-item w3-button w3-padding-large">Galeri</a>
+    <a href="#contact" class="w3-bar-item w3-button w3-padding-large">İletişim</a>
+  </div>
+</div>
+
+<!-- Header / Hero -->
+<header id="home" class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Programımıza Hoş Geldiniz</h1>
+    <p class="w3-xlarge scroll-hint" style="margin-bottom:10px;">
+  Bu program hakkında bilgi almak için kaydırmaya başla
+</p>
+
+<div class="down-arrow">
+  <i class="fa fa-angle-down"></i>
+</div>
+
+
+    <a href="#about" class="w3-button w3-light-grey w3-large hero-btn">Kaydır</a>
+
+    <!-- Altta küçük yazı gibi istersen -->
+    <div style="margin-top:10px; opacity:.9;">10 PUAN</div>
+  </div>
+</header>
+
+<!-- First Grid -->
+<div id="about" class="w3-container full-section">
+  <div class="w3-content">
+    <div class="w3-row">
+
+      <!-- SOL METİN -->
+      <div class="w3-twothird">
+        <h1>Bilişim Güvenliği Teknolojisi</h1>
+        <h3>(10 PUAN)</h3>
+
+        <p style="font-style:italic; margin-top:20px;">
+          "Dijital dünyada bilginin kalesi olun."
+        </p>
+
+        <p style="margin-top:20px;">
+          Programımız, kamu ve özel sektörün siber güvenlik ihtiyaçlarını
+          karşılayabilecek; ağ ve sistem güvenliği konularında uzman,
+          etik hacker bakış açısına sahip nitelikli profesyoneller
+          yetiştirmeyi amaçlamaktadır.
+        </p>
+
+        <p class="w3-text-grey" style="margin-top:16px;">
+          İstinye Üniversitesi Bilişim Güvenliği Teknolojisi Programı,
+          öğrencilerine siber saldırı ve savunma yöntemleri, kriptografi,
+          ağ güvenliği ve sızma testleri (pentest) gibi alanlarda güçlü
+          bir teorik ve pratik altyapı sunar. Müfredatımız sektörün
+          önde gelen uzmanlarıyla birlikte hazırlanmıştır.
+        </p>
+      </div>
+
+      <!-- SAĞ LOGO -->
+      <div class="w3-third w3-center">
+        <img src="data:image/png;base64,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"
+             alt="İstinye Üniversitesi"
+             style="max-width:260px; margin-top:20px;
+                    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+                    border-radius:6px;">
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- PROJELER (Görseldeki gibi 2 sütun) -->
+<section id="projects" class="projects-wrap">
+
+  <h1 class="projects-title">ÖRNEK JS PROJELERİ</h1>
+  <h2 class="projects-sub">SOL 20 PUAN SAĞ 30 PUAN</h2>
+  <div class="red-underline"></div>
+
+  <div class="project-grid">
+
+    <!-- SOL (20 PUAN) -->
+    <div class="project-card" onclick="openModal('m_clock')">
+      <div class="project-left">
+        <div class="project-ico ico-purple"><i class="fa fa-clock-o"></i></div>
+        <div class="project-name">Dijital Saat</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <!-- SAĞ (30 PUAN) -->
+    <div class="project-card" onclick="openModal('m_pass')">
+      <div class="project-left">
+        <div class="project-ico ico-blue"><i class="fa fa-key"></i></div>
+        <div class="project-name">Şifre Oluşturucu</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_calc')">
+      <div class="project-left">
+        <div class="project-ico ico-blue"><i class="fa fa-calculator"></i></div>
+        <div class="project-name">Hesap Makinesi</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_qr')">
+      <div class="project-left">
+        <div class="project-ico ico-teal"><i class="fa fa-qrcode"></i></div>
+        <div class="project-name">QR Kod Üretici</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_todo')">
+      <div class="project-left">
+        <div class="project-ico ico-green"><i class="fa fa-list"></i></div>
+        <div class="project-name">Yapılacaklar Listesi</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_ip')">
+      <div class="project-left">
+        <div class="project-ico ico-blue"><i class="fa fa-globe"></i></div>
+        <div class="project-name">IP Adresi Bulucu</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_stopwatch')">
+      <div class="project-left">
+        <div class="project-ico ico-orange"><i class="fa fa-hourglass-half"></i></div>
+        <div class="project-name">Kronometre</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_caesar')">
+      <div class="project-left">
+        <div class="project-ico ico-red"><i class="fa fa-lock"></i></div>
+        <div class="project-name">Basit Şifreleme (Caesar)</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_color')">
+      <div class="project-left">
+        <div class="project-ico ico-red"><i class="fa fa-paint-brush"></i></div>
+        <div class="project-name">Renk Değiştirici</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="project-card" onclick="openModal('m_keytest')">
+      <div class="project-left">
+        <div class="project-ico ico-gray"><i class="fa fa-keyboard-o"></i></div>
+        <div class="project-name">Klavye Kod Testi</div>
+      </div>
+      <div class="chev"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Dijital Saat -->
+<div id="m_clock" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_clock')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Dijital Saat</h3>
+    </header>
+    <div class="w3-container app-box">
+      <div class="out" style="text-align:center;font-size:44px" id="clockOut">--:--:--</div>
+    </div>
+  </div>
+</div>
+
+<!-- Şifre Oluşturucu -->
+<div id="m_pass" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_pass')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Şifre Oluşturucu</h3>
+    </header>
+    <div class="w3-container app-box">
+      <div class="app-row">
+        <input id="passLen" type="number" value="12" min="4" max="32" style="width:140px" />
+        <button class="btn-primary" onclick="genPass()">Oluştur</button>
+      </div>
+      <div class="out" id="passOut">Şifre burada...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Hesap Makinesi -->
+<div id="m_calc" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_calc')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Hesap Makinesi</h3>
+    </header>
+    <div class="w3-container app-box">
+      <div class="app-row">
+        <input id="a" type="number" placeholder="1. sayı" />
+        <input id="b" type="number" placeholder="2. sayı" />
+        <button class="btn-primary" onclick="calc('+')">+</button>
+        <button class="btn-primary" onclick="calc('-')">-</button>
+        <button class="btn-primary" onclick="calc('*')">*</button>
+        <button class="btn-primary" onclick="calc('/')">/</button>
+      </div>
+      <div class="out" id="calcOut">Sonuç: ...</div>
+    </div>
+  </div>
+</div>
+
+<!-- QR Kod Üretici (basit: ücretsiz api ile resim) -->
+<div id="m_qr" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_qr')" class="w3-button w3-display-topright">&times;</span>
+      <h3>QR Kod Üretici</h3>
+    </header>
+    <div class="w3-container app-box">
+      <div class="app-row">
+        <input id="qrText" type="text" placeholder="Metin veya link" style="width:320px" />
+        <button class="btn-primary" onclick="makeQR()">QR Üret</button>
+      </div>
+      <div class="out" style="text-align:center">
+        <img id="qrImg" alt="QR" style="max-width:220px" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Yapılacaklar Listesi -->
+<div id="m_todo" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_todo')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Yapılacaklar Listesi</h3>
+    </header>
+    <div class="w3-container app-box">
+      <div class="app-row">
+        <input id="todoIn" type="text" placeholder="Görev yaz..." style="width:320px" />
+        <button class="btn-primary" onclick="addTodo()">Ekle</button>
+        <button class="btn-dark" onclick="clearTodo()">Temizle</button>
+      </div>
+      <div class="out">
+        <ul id="todoList" style="margin:0; padding-left:18px;"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IP Adresi Bulucu -->
+<div id="m_ip" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_ip')" class="w3-button w3-display-topright">&times;</span>
+      <h3>IP Adresi Bulucu</h3>
+    </header>
+    <div class="w3-container app-box">
+      <button class="btn-primary" onclick="findIP()">IP Getir</button>
+      <div class="out" id="ipOut">IP: ...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Kronometre -->
+<div id="m_stopwatch" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_stopwatch')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Kronometre</h3>
+    </header>
+    <div class="w3-container app-box">
+      <div class="out" style="text-align:center;font-size:40px" id="swOut">00:00.0</div>
+      <div class="app-row" style="justify-content:center">
+        <button class="btn-primary" onclick="swStart()">Başlat</button>
+        <button class="btn-dark" onclick="swStop()">Durdur</button>
+        <button class="btn-dark" onclick="swReset()">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Caesar -->
+<div id="m_caesar" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_caesar')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Basit Şifreleme (Caesar)</h3>
+    </header>
+    <div class="w3-container app-box">
+      <div class="app-row">
+        <input id="csText" type="text" placeholder="Metin" style="width:320px" />
+        <input id="csShift" type="number" value="3" style="width:110px" />
+        <button class="btn-primary" onclick="caesar()">Şifrele</button>
+      </div>
+      <div class="out" id="csOut">Çıktı: ...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Renk Değiştirici -->
+<div id="m_color" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_color')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Renk Değiştirici</h3>
+    </header>
+    <div class="w3-container app-box">
+      <button class="btn-primary" onclick="randColor()">Rastgele Renk</button>
+      <div class="out" id="colorBox" style="height:120px; display:flex; align-items:center; justify-content:center;">
+        #ffffff
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Klavye Kod Testi -->
+<div id="m_keytest" class="w3-modal">
+  <div class="w3-modal-content w3-animate-top w3-card-4" style="max-width:700px">
+    <header class="w3-container nav-blue">
+      <span onclick="closeModal('m_keytest')" class="w3-button w3-display-topright">&times;</span>
+      <h3>Klavye Kod Testi</h3>
+    </header>
+    <div class="w3-container app-box">
+      <p>Bir tuşa bas:</p>
+      <div class="out" id="keyOut">Key: - | Code: -</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Galeri -->
+<section id="gallery" class="gallery-wrap">
+  <h1 class="gallery-title">Galeriden Fotoğraflar 20 PUAN</h1>
+  <p class="gallery-sub">Detayları görmek için görsellerin üzerine gelin</p>
+
+  <div class="gallery-grid">
+    <!-- Fotoğrafların linklerini burada değiştir -->
+    <div class="g-item"><img src="" alt="1" onclick="openImg(this.src, this.alt)"></div>
+    <div class="g-item"><img src="" alt="2" onclick="openImg(this.src, this.alt)"></div>
+    <div class="g-item"><img src="" alt="3" onclick="openImg(this.src, this.alt)"></div>
+    <div class="g-item"><img src="" alt="4" onclick="openImg(this.src, this.alt)"></div>
+    <div class="g-item"><img src="" alt="5" onclick="openImg(this.src, this.alt)"></div>
+	<div class="g-item"><img src="" alt="6" onclick="openImg(this.src, this.alt)"></div>
+    <div class="g-item"><img src="" alt="7" onclick="openImg(this.src, this.alt)"></div>
+    <div class="g-item"><img src="" alt="8" onclick="openImg(this.src, this.alt)"></div>
+  </div>
+</section>
+
+<!-- RESİM MODAL (Galeri tıklayınca açılır) -->
+<div id="imgModal" class="w3-modal" onclick="closeImg()">
+  <div class="w3-modal-content w3-animate-zoom w3-black" style="max-width:980px">
+    <span class="w3-button w3-display-topright w3-large" onclick="closeImg(); event.stopPropagation();">&times;</span>
+    <img id="modalImg" class="modal-img" src="" alt="">
+  </div>
+</div>
+
+
+
+<!-- İletişim (görseldeki gibi) -->
+<section id="contact" class="contact-wrap">
+
+  <div class="contact-grid">
+
+    <!-- Sol: Bize Ulaşın -->
+    <div>
+      <h2 class="contact-title">Bize Ulaşın</h2>
+
+      <div class="contact-item">
+        <i class="fa fa-map-marker"></i>
+        <div>İstinye Üniversitesi, İstanbul</div>
+      </div>
+
+      <div class="contact-item">
+        <i class="fa fa-phone"></i>
+        <div>0850 283 60 00</div>
+      </div>
+
+      <div class="contact-item">
+        <i class="fa fa-envelope"></i>
+        <div>bilgi@istinye.edu.tr</div>
+      </div>
+
+      <p style="opacity:.75; margin-top:18px; max-width:320px;">
+        Kampüsümüzü ziyaret etmek ve programımız hakkında detaylı bilgi almak için her zaman bekleriz.
+      </p>
+    </div>
+
+    <!-- Orta: Hızlı Linkler -->
+    <div class="quick-links">
+      <h2 class="contact-title">Hızlı Linkler</h2>
+      <a href="#">Akademik Takvim</a>
+      <a href="#">Öğrenci Bilgi Sistemi (OBS)</a>
+      <a href="#">Ders Programı</a>
+      <a href="#">Staj Yönergeleri</a>
+      <a href="#">Siber Güvenlik Kulübü</a>
+    </div>
+
+    <!-- Sağ: Form -->
+    <div>
+      <div style="opacity:.8; margin-bottom:6px;">20 PUAN</div>
+      <h2 class="contact-title">Sorularınız İçin</h2>
+
+      <div class="form">
+        <input type="text" placeholder="Ad Soyad" />
+        <input type="email" placeholder="Email" />
+        <textarea rows="3" placeholder="Mesajınız"></textarea>
+        <button type="button">Gönder</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Kampüs Konumu Butonu -->
+  <div class="map-btn">
+    <button type="button" onclick="toggleMap()">
+      <i class="fa fa-map-o" style="margin-right:8px;"></i>
+      Kampüs Konumunu Göster
+    </button>
+  </div>
+
+  <!-- Harita (butona basınca açılacak) -->
+  <div id="mapArea" class="map-area">
+    이해<!-- İstinye Üniversitesi Topkapı (örnek konum) -->
+    <iframe
+      src="https://www.google.com/maps?q=İstinye%20Üniversitesi%20Topkapı%20Kampüsü&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <!-- Sosyal ikonlar + alt yazı -->
+  <div class="social-row">
+    <i class="fa fa-facebook"></i>
+    <i class="fa fa-instagram"></i>
+    <i class="fa fa-linkedin"></i>
+    <i class="fa fa-twitter"></i>
+    <i class="fa fa-pinterest"></i>
+
+    <div class="contact-footer">
+      © 2025-2026 İstinye Üniversitesi Bilişim Güvenliği Teknolojisi Programı. <br>
+      Designed by Ramazan Şen
+    </div>
+  </div>
+
+</section>
+
+
+
+<script>
+/* NAVBAR */
+function myFunction() {
+  var x = document.getElementById("navDemo");
+  if (x.className.indexOf("w3-show") == -1) x.className += " w3-show";
+  else x.className = x.className.replace(" w3-show", "");
+}
+
+/* MODAL */
+function openModal(id){
+  document.getElementById(id).style.display = "block";
+}
+function closeModal(id){
+  document.getElementById(id).style.display = "none";
+}
+
+/* Dijital Saat */
+function tickClock(){
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mm = String(d.getMinutes()).padStart(2,'0');
+  const ss = String(d.getSeconds()).padStart(2,'0');
+  const el = document.getElementById("clockOut");
+  if(el) el.innerText = `${hh}:${mm}:${ss}`;
+}
+setInterval(tickClock, 1000);
+tickClock();
+
+/* Şifre Oluşturucu */
+function genPass(){
+  const len = Math.max(4, Math.min(32, parseInt(document.getElementById("passLen").value || "12")));
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+  let out = "";
+  for(let i=0;i<len;i++){
+    out += chars[Math.floor(Math.random()*chars.length)];
+  }
+  document.getElementById("passOut").innerText = out;
+}
+
+/* Hesap Makinesi */
+function calc(op){
+  const a = parseFloat(document.getElementById("a").value || "0");
+  const b = parseFloat(document.getElementById("b").value || "0");
+  let r = 0;
+  if(op==='+') r = a+b;
+  if(op==='-') r = a-b;
+  if(op==='*') r = a*b;
+  if(op==='/') r = (b===0) ? "Hata (0'a bölünmez)" : (a/b);
+  document.getElementById("calcOut").innerText = "Sonuç: " + r;
+}
+
+/* QR (internetten resim üreten basit servis) */
+function makeQR(){
+  const t = document.getElementById("qrText").value.trim();
+  const img = document.getElementById("qrImg");
+  if(!t){ img.src=""; return; }
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(t);
+}
+
+/* TODO */
+function addTodo(){
+  const t = document.getElementById("todoIn").value.trim();
+  if(!t) return;
+  const li = document.createElement("li");
+  li.textContent = t;
+  li.style.cursor = "pointer";
+  li.onclick = () => li.remove();
+  document.getElementById("todoList").appendChild(li);
+  document.getElementById("todoIn").value = "";
+}
+function clearTodo(){
+  document.getElementById("todoList").innerHTML = "";
+}
+
+/* IP Bulucu (internet varsa çalışır) */
+async function findIP(){
+  const out = document.getElementById("ipOut");
+  out.innerText = "IP: getiriliyor...";
+  try{
+    const r = await fetch("https://api.ipify.org?format=json");
+    const j = await r.json();
+    out.innerText = "IP: " + j.ip;
+  }catch(e){
+    out.innerText = "IP: alınamadı (internet yoksa normal)";
+  }
+}
+
+/* Kronometre */
+let swT = 0, swTimer = null;
+function swRender(){
+  const ms = swT;
+  const totalSec = Math.floor(ms/1000);
+  const m = String(Math.floor(totalSec/60)).padStart(2,'0');
+  const s = String(totalSec%60).padStart(2,'0');
+  const d = String(Math.floor((ms%1000)/100)); // 0-9
+  document.getElementById("swOut").innerText = `${m}:${s}.${d}`;
+}
+function swStart(){
+  if(swTimer) return;
+  swTimer = setInterval(()=>{ swT += 100; swRender(); }, 100);
+}
+function swStop(){
+  clearInterval(swTimer);
+  swTimer = null;
+}
+function swReset(){
+  swStop();
+  swT = 0;
+  swRender();
+}
+swRender();
+
+/* Caesar */
+function caesar(){
+  const text = document.getElementById("csText").value;
+  let shift = parseInt(document.getElementById("csShift").value || "3");
+  shift = ((shift % 26) + 26) % 26;
+  let out = "";
+  for(const ch of text){
+    const c = ch.charCodeAt(0);
+    if(c>=65 && c<=90){
+      out += String.fromCharCode(((c-65+shift)%26)+65);
+    }else if(c>=97 && c<=122){
+      out += String.fromCharCode(((c-97+shift)%26)+97);
+    }else{
+      out += ch;
+    }
+  }
+  document.getElementById("csOut").innerText = "Çıktı: " + out;
+}
+
+/* Renk */
+function randColor(){
+  const hex = "#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+  const box = document.getElementById("colorBox");
+  box.style.background = hex;
+  box.innerText = hex;
+}
+
+/* Klavye test */
+document.addEventListener("keydown", (e)=>{
+  const el = document.getElementById("keyOut");
+  if(el) el.innerText = `Key: ${e.key} | Code: ${e.code}`;
+});
+/* Harita aç/kapat */
+function toggleMap(){
+  const m = document.getElementById("mapArea");
+  if(!m) return;
+  m.style.display = (m.style.display === "block") ? "none" : "block";
+}
+/* GALERİ MODAL */
+function openImg(src, alt){
+  const m = document.getElementById("imgModal");
+  const im = document.getElementById("modalImg");
+  im.src = src;
+  im.alt = alt || "";
+  m.style.display = "block";
+}
+function closeImg(){
+  document.getElementById("imgModal").style.display = "none";
+}
+
+</script>
+
+
+
+</body>
+</html>
